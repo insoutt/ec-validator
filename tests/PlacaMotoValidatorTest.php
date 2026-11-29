@@ -83,7 +83,9 @@ class PlacaMotoValidatorTest extends TestCase
             (new PlacaValidator('IG579D'))->validateMoto(),
         ];
 
-        $result = array_filter($validations, function ($value) { return ! $value; });
+        $result = array_filter($validations, function ($value) {
+            return ! $value;
+        });
         $this->assertSame(0, count($result));
     }
 }

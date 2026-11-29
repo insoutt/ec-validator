@@ -1,9 +1,25 @@
 {
     "name": "insoutt/ec-validator",
-    "description": "Validador de Cedula, RUC y mas datos de Ecuador",
+    "description": "Validar cédula, RUC, celular, teléfono y placas de Ecuador en PHP",
     "keywords": [
         "insoutt",
-        "ec-validator"
+        "ec-validator",
+        "cedula",
+        "cédula",
+        "ruc",
+        "placa",
+        "placas",
+        "matricula",
+        "celular",
+        "telefono",
+        "teléfono",
+        "ecuador",
+        "validador",
+        "validacion",
+        "validación",
+        "sri",
+        "php",
+        "laravel"
     ],
     "homepage": "https://github.com/insoutt/ec-validator",
     "license": "MIT",

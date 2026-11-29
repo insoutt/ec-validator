@@ -163,7 +163,9 @@ class RucValidatorTest extends TestCase
             (new RucValidator('2400208605001'))->validate(),
         ];
 
-        $result = array_filter($validations, function ($value) { return ! $value; });
+        $result = array_filter($validations, function ($value) {
+            return ! $value;
+        });
         $this->assertSame(0, count($result));
     }
 }

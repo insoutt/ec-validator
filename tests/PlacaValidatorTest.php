@@ -2,6 +2,7 @@
 
 namespace Insoutt\EcValidator\Tests;
 
+use Insoutt\EcValidator\Exceptions\ProvinceCodeException;
 use Insoutt\EcValidator\PlacaValidator;
 
 class PlacaValidatorTest extends TestCase
@@ -22,6 +23,67 @@ class PlacaValidatorTest extends TestCase
         // Validate car
         $validation = (new PlacaValidator('ABC2839'))->validate();
         $this->assertTrue($validation);
+    }
+
+    public function test_placa_of_every_type_is_valid()
+    {
+        $validations = [
+            (new PlacaValidator('ABC2839'))->validate(),
+            (new PlacaValidator('AB122O'))->validate(),
+            (new PlacaValidator('CD0012'))->validate(),
+            (new PlacaValidator('IT0654'))->validate(),
+            (new PlacaValidator('FTA1234'))->validate(),
+            (new PlacaValidator('FNB1234'))->validate(),
+            (new PlacaValidator('FAE0001'))->validate(),
+        ];
+
+        $result = array_filter($validations, function ($value) {
+            return ! $value;
+        });
+        $this->assertSame(0, count($result));
+    }
+
+    public function test_placa_armed_forces_with_three_digits_is_invalid()
+    {
+        $this->expectException(\InvalidArgumentException::class);
+        (new PlacaValidator('FAE123'))->validate();
+    }
+
+    public function test_placa_has_invalid_province_code()
+    {
+        $this->expectException(ProvinceCodeException::class);
+        (new PlacaValidator('DBC1234'))->validate();
+    }
+
+    public function test_placa_error_message_is_coherent()
+    {
+        try {
+            (new PlacaValidator('AS1209'))->validate();
+            $this->fail('La placa no debería ser válida');
+        } catch (\InvalidArgumentException $th) {
+            $this->assertSame('La placa debe ser de 7 caracteres o La placa AS1209 no es válida', $th->getMessage());
+        }
+    }
+
+    public function test_placa_with_non_ascii_lookalikes_is_invalid_in_every_type()
+    {
+        $placas = ['PıA0389', 'ÁBC1234', 'ÁBC123', 'ÁB12C', 'ÇD001', 'ıT065', 'FTÁ123', 'ÉAE0001', 'PBA０389'];
+        $methods = ['validate', 'validateCar', 'validateMoto', 'validateDiplomatic', 'validateTemporary', 'validateArmedForces'];
+
+        foreach ($placas as $placa) {
+            foreach ($methods as $method) {
+                try {
+                    (new PlacaValidator($placa))->$method();
+                    $this->fail("La placa {$placa} no debería ser válida con {$method}");
+                } catch (\InvalidArgumentException $th) {
+                    $this->assertTrue(true);
+                } catch (\LengthException $th) {
+                    $this->assertTrue(true);
+                } catch (ProvinceCodeException $th) {
+                    $this->assertTrue(true);
+                }
+            }
+        }
     }
 
     public function test_valid_placa()
@@ -49,7 +111,9 @@ class PlacaValidatorTest extends TestCase
             (new PlacaValidator('IZ007P'))->validate(),
         ];
 
-        $result = array_filter($validations, function ($value) { return ! $value; });
+        $result = array_filter($validations, function ($value) {
+            return ! $value;
+        });
         $this->assertSame(0, count($result));
     }
 }

@@ -44,7 +44,7 @@ class EcValidatorTest extends TestCase
             $validator->validatePlaca('1212', EcValidator::VALIDATE_INTERNATIONAL);
         } catch (\Throwable $th) {
             $this->assertInstanceOf(\InvalidArgumentException::class, $th);
-            $this->assertSame('Tipo de validación no válida, valores pueden ser: CAR, MOTO, GENERAL', $th->getMessage());
+            $this->assertSame('Tipo de validación no válida, valores pueden ser: CAR, MOTO, DIPLOMATIC, TEMPORARY, ARMED_FORCES, GENERAL', $th->getMessage());
         }
 
         $this->assertTrue($validator->validatePlaca('TBB7233', EcValidator::VALIDATE_PLACA_CAR));
@@ -58,6 +58,35 @@ class EcValidatorTest extends TestCase
 
         $this->assertTrue($validator->validatePlaca('IX617C'));
         $this->assertSame('', $validator->getError());
+    }
+
+    public function test_validate_placa_diplomatic_temporary_and_armed_forces()
+    {
+        $validator = EcValidator::make();
+
+        $this->assertTrue($validator->validatePlaca('CD0012', EcValidator::VALIDATE_PLACA_DIPLOMATIC));
+        $this->assertSame('', $validator->getError());
+        $this->assertFalse($validator->validatePlaca('IT0654', EcValidator::VALIDATE_PLACA_DIPLOMATIC));
+        $this->assertSame('La placa IT0654 no es válida', $validator->getError());
+
+        $this->assertTrue($validator->validatePlaca('IT0654', EcValidator::VALIDATE_PLACA_TEMPORARY));
+        $this->assertSame('', $validator->getError());
+        $this->assertFalse($validator->validatePlaca('CD0012', EcValidator::VALIDATE_PLACA_TEMPORARY));
+        $this->assertSame('La placa CD0012 no es válida', $validator->getError());
+
+        $this->assertTrue($validator->validatePlaca('FTA1234', EcValidator::VALIDATE_PLACA_ARMED_FORCES));
+        $this->assertTrue($validator->validatePlaca('FAE0001', EcValidator::VALIDATE_PLACA_ARMED_FORCES));
+        $this->assertSame('', $validator->getError());
+        $this->assertFalse($validator->validatePlaca('FAE123', EcValidator::VALIDATE_PLACA_ARMED_FORCES));
+        $this->assertSame('La placa debe ser de 7 caracteres', $validator->getError());
+
+        $this->assertTrue($validator->validatePlaca('CD0012'));
+        $this->assertTrue($validator->validatePlaca('IT0654'));
+        $this->assertTrue($validator->validatePlaca('FNB1234'));
+        $this->assertTrue($validator->validatePlaca('FAE0001'));
+        $this->assertFalse($validator->validatePlaca('FAE123'));
+        $this->assertFalse($validator->validatePlaca('PıA0389'));
+        $this->assertFalse($validator->validatePlaca('ÁBC1234'));
     }
 
     public function test_validate_telephone()

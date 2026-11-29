@@ -15,6 +15,9 @@ class EcValidator
     public const VALIDATE_INTERNATIONAL = 'INTERNATIONAL';
     public const VALIDATE_PLACA_MOTO = 'MOTO';
     public const VALIDATE_PLACA_CAR = 'CAR';
+    public const VALIDATE_PLACA_DIPLOMATIC = 'DIPLOMATIC';
+    public const VALIDATE_PLACA_TEMPORARY = 'TEMPORARY';
+    public const VALIDATE_PLACA_ARMED_FORCES = 'ARMED_FORCES';
 
     private $error = '';
 
@@ -85,7 +88,7 @@ class EcValidator
 
     public function validatePlaca($value, $type = self::VALIDATE_GENERAL)
     {
-        $this->checkTypeArg($type, [self::VALIDATE_PLACA_CAR, self::VALIDATE_PLACA_MOTO, self::VALIDATE_GENERAL]);
+        $this->checkTypeArg($type, [self::VALIDATE_PLACA_CAR, self::VALIDATE_PLACA_MOTO, self::VALIDATE_PLACA_DIPLOMATIC, self::VALIDATE_PLACA_TEMPORARY, self::VALIDATE_PLACA_ARMED_FORCES, self::VALIDATE_GENERAL]);
 
         try {
             $validator = new PlacaValidator($value);
@@ -96,6 +99,18 @@ class EcValidator
                     break;
                 case self::VALIDATE_PLACA_MOTO:
                     $validator->validateMoto();
+
+                    break;
+                case self::VALIDATE_PLACA_DIPLOMATIC:
+                    $validator->validateDiplomatic();
+
+                    break;
+                case self::VALIDATE_PLACA_TEMPORARY:
+                    $validator->validateTemporary();
+
+                    break;
+                case self::VALIDATE_PLACA_ARMED_FORCES:
+                    $validator->validateArmedForces();
 
                     break;
                 default:
