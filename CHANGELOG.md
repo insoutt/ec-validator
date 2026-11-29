@@ -2,6 +2,10 @@
 
 All notable changes to `ec-validator` will be documented in this file.
 
+## 1.2.0 - 2026-11-29
+
+Add diplomatic, temporary (internación) and armed forces plate validators: `VALIDATE_PLACA_DIPLOMATIC`, `VALIDATE_PLACA_TEMPORARY` and `VALIDATE_PLACA_ARMED_FORCES`. `VALIDATE_GENERAL` now accepts all five plate types. README and Packagist metadata improved.
+
 ## 1.1.4 - 2025-12-31
 
 Update RUC validation
