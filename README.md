@@ -12,6 +12,7 @@ Con `insoutt/ec-validator` podrás realizar validaciones de distintos datos que 
 - Validar número de celular
 - Validar placa de carro
 - Validar placa de moto
+- Validar placa diplomática, de importación temporal y de las Fuerzas Armadas
 
 Si crees que falta validar alguna información adicional puedes crear una sugerencia en el [Foro de Discuciones](https://github.com/insoutt/ec-validator/discussions/new?category=ideas) para desarrollarla o también puedes crear un [Pull Request](https://github.com/insoutt/ec-validator/pulls) para ser implementado.
 
@@ -60,14 +61,16 @@ if ($validator->validateRuc('1790012356001')) {
 ```
 
 ### Validar placa de un vehículo
-Se puede realizar validaciones especificas por placa de moto, placa de carro o también se puede realizar una validación más general para validar ambos casos.
+Se puede realizar validaciones especificas por placa de moto, placa de carro, placa diplomática, placa de importación temporal, placa de las Fuerzas Armadas o también se puede realizar una validación más general para validar cualquiera de estos casos.
+
+La validación distingue mayúsculas de minúsculas: la placa debe estar en mayúsculas y solo se aceptan letras y números ASCII.
 
 ```php
-// Validar placa de auto o moto
+// Validar cualquier tipo de placa (auto, moto, diplomática, importación temporal o Fuerzas Armadas)
 if ($validator->validatePlaca('ABC1234') || $validator->validatePlaca('IX000A')) {
-    echo "Placa de auto válida";
+    echo "Placa válida";
 } else {
-    echo "Placa de auto no válida: " . $validator->getError();
+    echo "Placa no válida: " . $validator->getError();
 }
 
 // Validar placa de auto
@@ -82,6 +85,27 @@ if ($validator->validatePlaca('MOTO123', EcValidator::VALIDATE_PLACA_MOTO)) {
     echo "Placa de moto válida";
 } else {
     echo "Placa de moto no válida: " . $validator->getError();
+}
+
+// Validar placa diplomática: CC, CD, OI o AT seguido de 4 dígitos
+if ($validator->validatePlaca('CD0012', EcValidator::VALIDATE_PLACA_DIPLOMATIC)) {
+    echo "Placa diplomática válida";
+} else {
+    echo "Placa diplomática no válida: " . $validator->getError();
+}
+
+// Validar placa de importación temporal: IT seguido de 4 dígitos
+if ($validator->validatePlaca('IT0654', EcValidator::VALIDATE_PLACA_TEMPORARY)) {
+    echo "Placa de importación temporal válida";
+} else {
+    echo "Placa de importación temporal no válida: " . $validator->getError();
+}
+
+// Validar placa de las Fuerzas Armadas: FT + letra, FN + letra o FAE, seguido de 4 dígitos
+if ($validator->validatePlaca('FTA1234', EcValidator::VALIDATE_PLACA_ARMED_FORCES)) {
+    echo "Placa de las Fuerzas Armadas válida";
+} else {
+    echo "Placa de las Fuerzas Armadas no válida: " . $validator->getError();
 }
 ```
 
@@ -173,7 +197,7 @@ A continuación se detalla los parámetros disponibles de cada método:
 
 | Método                | Argumentos                                              | Descripción                                                                                  | Retorno                                   |
 |-----------------------|---------------------------------------------------------|----------------------------------------------------------------------------------------------|-------------------------------------------|
-| `validatePlaca`        | `$value` (string), `$type` (string)                    | Valida una placa de vehículo. Tipos: `VALIDATE_PLACA_CAR`, `VALIDATE_PLACA_MOTO`, `VALIDATE_GENERAL`. | `true` si es válido, `false` si no es válido. |
+| `validatePlaca`        | `$value` (string), `$type` (string)                    | Valida una placa de vehículo. Tipos: `VALIDATE_PLACA_CAR`, `VALIDATE_PLACA_MOTO`, `VALIDATE_PLACA_DIPLOMATIC`, `VALIDATE_PLACA_TEMPORARY`, `VALIDATE_PLACA_ARMED_FORCES`, `VALIDATE_GENERAL`. | `true` si es válido, `false` si no es válido. |
 ---
 
 ### `validateCellphone($value, $type = self::VALIDATE_GENERAL)`

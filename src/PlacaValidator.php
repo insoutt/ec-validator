@@ -21,23 +21,25 @@ class PlacaValidator extends Validator
 
     public function validate()
     {
-        try {
-            return $this->validateCar();
-        } catch (\Throwable $carException) {
+        $exceptions = [];
+
+        foreach (['validateCar', 'validateMoto', 'validateDiplomatic', 'validateTemporary', 'validateArmedForces'] as $method) {
             try {
-                return $this->validateMoto();
-            } catch (\Throwable $motoException) {
-                if ($carException instanceof ProvinceCodeException) {
-                    throw $carException;
-                }
-
-                if ($carException->getMessage() === $motoException->getMessage()) {
-                    throw new \InvalidArgumentException($carException->getMessage());
-                }
-
-                throw new \InvalidArgumentException($carException->getMessage() . ' o ' . $motoException->getMessage());
+                return $this->$method();
+            } catch (\Throwable $th) {
+                $exceptions[] = $th;
             }
         }
+
+        if ($exceptions[0] instanceof ProvinceCodeException) {
+            throw $exceptions[0];
+        }
+
+        $messages = array_unique(array_map(function ($exception) {
+            return $exception->getMessage();
+        }, $exceptions));
+
+        throw new \InvalidArgumentException(implode(' o ', $messages));
     }
 
     public function validateCar()
@@ -69,6 +71,33 @@ class PlacaValidator extends Validator
         } catch (\Throwable $th) {
             throw $th;
         }
+    }
+
+    public function validateDiplomatic()
+    {
+        $this->checkGeneral();
+        $this->checkLength(6);
+        $this->checkPattern('/^(CC|CD|OI|AT)[0-9]{4}$/D');
+
+        return true;
+    }
+
+    public function validateTemporary()
+    {
+        $this->checkGeneral();
+        $this->checkLength(6);
+        $this->checkPattern('/^IT[0-9]{4}$/D');
+
+        return true;
+    }
+
+    public function validateArmedForces()
+    {
+        $this->checkGeneral();
+        $this->checkLength(7);
+        $this->checkPattern('/^(F[TN][A-Z]|FAE)[0-9]{4}$/D');
+
+        return true;
     }
 
     public function checkGeneral()
@@ -107,6 +136,15 @@ class PlacaValidator extends Validator
         $digits = substr($this->licensePlate, $start, $end);
 
         if (ctype_digit($digits)) {
+            return true;
+        }
+
+        throw new InvalidArgumentException("La placa {$this->licensePlate} no es válida");
+    }
+
+    protected function checkPattern($pattern)
+    {
+        if (preg_match($pattern, $this->licensePlate)) {
             return true;
         }
 
