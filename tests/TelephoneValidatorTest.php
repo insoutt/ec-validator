@@ -149,7 +149,9 @@ class TelephoneValidatorTest extends TestCase
             (new TelephoneValidator('2334590'))->validate(),
         ];
 
-        $result = array_filter($validations, function ($value) { return ! $value; });
+        $result = array_filter($validations, function ($value) {
+            return ! $value;
+        });
         $this->assertSame(0, count($result));
     }
 }

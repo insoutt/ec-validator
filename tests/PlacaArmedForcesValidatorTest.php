@@ -65,7 +65,9 @@ class PlacaArmedForcesValidatorTest extends TestCase
             (new PlacaValidator('FAE1234'))->validateArmedForces(),
         ];
 
-        $result = array_filter($validations, function ($value) { return ! $value; });
+        $result = array_filter($validations, function ($value) {
+            return ! $value;
+        });
         $this->assertSame(0, count($result));
     }
 }

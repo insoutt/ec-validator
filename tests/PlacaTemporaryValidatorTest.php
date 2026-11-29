@@ -56,7 +56,9 @@ class PlacaTemporaryValidatorTest extends TestCase
             (new PlacaValidator('IT9999'))->validateTemporary(),
         ];
 
-        $result = array_filter($validations, function ($value) { return ! $value; });
+        $result = array_filter($validations, function ($value) {
+            return ! $value;
+        });
         $this->assertSame(0, count($result));
     }
 }

@@ -37,7 +37,9 @@ class PlacaValidatorTest extends TestCase
             (new PlacaValidator('FAE0001'))->validate(),
         ];
 
-        $result = array_filter($validations, function ($value) { return ! $value; });
+        $result = array_filter($validations, function ($value) {
+            return ! $value;
+        });
         $this->assertSame(0, count($result));
     }
 
@@ -109,7 +111,9 @@ class PlacaValidatorTest extends TestCase
             (new PlacaValidator('IZ007P'))->validate(),
         ];
 
-        $result = array_filter($validations, function ($value) { return ! $value; });
+        $result = array_filter($validations, function ($value) {
+            return ! $value;
+        });
         $this->assertSame(0, count($result));
     }
 }

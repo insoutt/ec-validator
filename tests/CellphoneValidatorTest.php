@@ -78,7 +78,9 @@ class CellphoneValidatorTest extends TestCase
             (new CellphoneValidator('593903788604'))->validateInternational(),
         ];
 
-        $result = array_filter($validations, function ($value) { return ! $value; });
+        $result = array_filter($validations, function ($value) {
+            return ! $value;
+        });
         $this->assertSame(0, count($result));
     }
 }

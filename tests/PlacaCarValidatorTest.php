@@ -94,7 +94,9 @@ class PlacaCarValidatorTest extends TestCase
             (new PlacaValidator('GST6201'))->validateCar(),
         ];
 
-        $result = array_filter($validations, function ($value) { return ! $value; });
+        $result = array_filter($validations, function ($value) {
+            return ! $value;
+        });
         $this->assertSame(0, count($result));
     }
 }

@@ -58,7 +58,9 @@ class PlacaDiplomaticValidatorTest extends TestCase
             (new PlacaValidator('CD9999'))->validateDiplomatic(),
         ];
 
-        $result = array_filter($validations, function ($value) { return ! $value; });
+        $result = array_filter($validations, function ($value) {
+            return ! $value;
+        });
         $this->assertSame(0, count($result));
     }
 }
